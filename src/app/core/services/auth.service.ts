@@ -6,7 +6,7 @@ import {
   LoginRequest,
   ValidateResponse,
 } from '../models/auth.models';
-import { map, tap } from 'rxjs/operators';
+import { map, tap, catchError } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 import { UserStoreService } from './user-store.service';
 import { CookieService } from 'ngx-cookie-service';
@@ -35,22 +35,37 @@ export class AuthService {
         withCredentials: true,
       })
       .pipe(
-        tap(() => {}), // token is in cookie
-        // immediately validate to get claims
-        // we rely on /auth/validate to return { valid, username, userId }
+        tap(() => {}),
         map(() => true)
       );
   }
 
   validate() {
-    return this.http.get<ValidateResponse>(`${environment.apiBase}${environment.auth.validate}`, { withCredentials: true })
-      .pipe(tap(res => {
-        if (res.valid) this.userStoreService.set({ userId: res.userId ?? null, username: res.username ?? null });
-      }));
+    return this.http
+      .get<ValidateResponse>(
+        `${environment.apiBase}${environment.auth.validate}`,
+        { withCredentials: true }
+      )
+      .pipe(
+        tap((res) => {
+          if (res.valid)
+            this.userStoreService.set({
+              userId: res.userId ?? null,
+              username: res.username ?? null,
+            });
+        })
+      );
   }
 
-  logout() {
-    this.cookieService.deleteAll('AuthToken');
+  logout(): Observable<any> {
+    return this.http.post(`${environment.apiBase}${environment.auth.logout}`, "")
+      .pipe(
+        tap(() => {
+          this.cookieService.delete('AuthToken', '/');
+          this.userStoreService.clear();
+          console.log('Logged out successfully');
+        })
+      );
   }
 
 }

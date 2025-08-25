@@ -12,11 +12,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     cloned = req.clone({
       setHeaders: {
         Authorization: `Bearer ${token}`,
-      },
-      withCredentials: true, // if you still need cookies for some APIs
+      }
     });
   } else {
-    cloned = req.clone({ withCredentials: true });
+    cloned = req.clone();
   }
 
   return next(cloned);

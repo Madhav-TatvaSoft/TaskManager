@@ -9,15 +9,22 @@ import { MATERIAL } from '../shared/ui/material.import';
   imports: [CommonModule, RouterOutlet, RouterLink, ...MATERIAL],
   template: `
     <div
-      class="min-h-screen flex items-center justify-center"
-      style="background:#f8fafc;padding:16px;"
-    >
-      <mat-card style="width:420px;max-width:100%;">
+      class="container d-flex justify-content-center align-items-center min-vh-100">
+      <mat-card class="cardMat" style="width:420px;">
         <mat-card-content>
           <router-outlet></router-outlet>
         </mat-card-content>
       </mat-card>
     </div>
   `,
+  styles: [
+    `
+      .cardMat {
+        padding: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+      }
+    `,
+  ],
 })
 export class AuthLayoutComponent {}

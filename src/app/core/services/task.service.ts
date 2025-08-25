@@ -7,14 +7,16 @@ import {
   TaskResponse,
   TaskUpdateDTO,
 } from '../models/task.models';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class TaskService {
   private http = inject(HttpClient);
 
   getAll(): Observable<any> {
-    return this.http.get<any>(`${environment.apiBase}${environment.tasks.getAll}`);
+    return this.http
+      .get<any>(`${environment.apiBase}${environment.tasks.getAll}`)
+      .pipe(map((res) => res ?? []));
   }
 
   create(dto: TaskCreateDTO): Observable<TaskEntity> {

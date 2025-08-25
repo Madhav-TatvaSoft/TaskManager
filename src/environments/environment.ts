@@ -4,6 +4,7 @@ export const environment = {
   auth: {
     register: 'Auth/register',
     login: 'Auth/login',
+    logout: 'Auth/logout',
     validate: 'Auth/validate',
   },
   tasks: {

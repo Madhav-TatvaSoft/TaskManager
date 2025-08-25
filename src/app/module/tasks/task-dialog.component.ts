@@ -82,7 +82,7 @@ export class TaskDialogComponent {
       this.form.patchValue({
         title: data.entity.title,
         description: data.entity.description,
-        dueDate: data.entity.dueDate ? new Date(data.entity.dueDate) : null,
+        dueDate: data.entity.duedate ? new Date(data.entity.duedate) : null,
         category: data.entity.category,
         priority: data.entity.priority,
         isCompleted: data.entity.isCompleted
@@ -105,7 +105,7 @@ export class TaskDialogComponent {
       const dto: TaskCreateDTO = {
         title: v.title!,
         description: v.description || '',
-        dueDate: v.dueDate ? v.dueDate.toISOString() : null,
+        duedate: v.dueDate ? v.dueDate.toISOString() : null,
         category: v.category!,
         priority: v.priority!,
         userId: this.data.userId
@@ -116,7 +116,7 @@ export class TaskDialogComponent {
         id: this.data.entity!.id,
         title: v.title!,
         description: v.description || '',
-        dueDate: v.dueDate ? v.dueDate.toISOString() : null,
+        duedate: v.dueDate ? v.dueDate.toISOString() : null,
         category: v.category!,
         priority: v.priority!,
         isCompleted: !!v.isCompleted

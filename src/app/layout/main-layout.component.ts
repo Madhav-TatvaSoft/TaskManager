@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { RouterOutlet, RouterLink } from '@angular/router';
+import { RouterOutlet, RouterLink, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MATERIAL } from '../shared/ui/material.import';
 import { UserStoreService } from '../core/services/user-store.service';
 import { AuthService } from '../core/services/auth.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { CommonService } from '../core/services/common.service';
 
 @Component({
   selector: 'app-main-layout',
@@ -16,9 +16,16 @@ import { MatSnackBar } from '@angular/material/snack-bar';
         >Tasky</span
       >
       <span style="flex:1 1 auto;"></span>
-      <h1 *ngIf="username" style="padding-right: 20px; font-weight: 600;">Hello, {{ username }}</h1>
-      <button mat-raised-button (click)="logout()" style="background-color: black; color: white;">Logout</button>
-
+      <h1 *ngIf="username" style="padding-right: 20px; font-weight: 600;">
+        Hello, {{ username }}
+      </h1>
+      <button
+        mat-raised-button
+        (click)="logout()"
+        style="background-color: black; color: white;"
+      >
+        Logout
+      </button>
     </mat-toolbar>
 
     <div style="padding:16px;">
@@ -29,7 +36,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class MainLayoutComponent {
   private userStore = inject(UserStoreService);
   private auth = inject(AuthService);
-  private snack = inject(MatSnackBar);
+  private commonService = inject(CommonService);
+  private router = inject(Router);
 
   username: string | null = null;
 
@@ -38,8 +46,15 @@ export class MainLayoutComponent {
   }
 
   logout() {
-    this.auth.logout();
-    this.snack.open('Logged out', 'Close', { duration: 1500 });
-    location.href = '/login';
+    this.auth.logout().subscribe({
+      next: () => {
+        this.commonService.showSuccess('Logged out successfully');
+        this.router.navigate(['/login']);
+      },
+      error: (err) => {
+        this.commonService.showError('failed to logout');
+        console.error(err);
+      },
+    });
   }
 }
